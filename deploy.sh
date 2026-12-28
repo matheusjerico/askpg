@@ -24,18 +24,20 @@ gcloud projects add-iam-policy-binding "$PROJECT" --condition=None \
   --member="serviceAccount:$NUMBER-compute@developer.gserviceaccount.com" --role=roles/run.builder
 
 # 2. The database. This is the part that costs money while it sits idle.
+# The passwords travel in a file, in the environment or through a pipe. Anyone on the machine can read an argument.
 OWNER_PASSWORD=$(openssl rand -hex 24) SERVER_PASSWORD=$(openssl rand -hex 24)
 gcloud sql instances create $SQL --database-version=POSTGRES_17 --edition=enterprise \
-  --tier=db-f1-micro --region=$REGION --storage-size=10 --root-password="$OWNER_PASSWORD"
+  --tier=db-f1-micro --region=$REGION --storage-size=10 --flags-file=<(printf -- '--root-password: "%s"\n' "$OWNER_PASSWORD")
 gcloud sql databases create askpg --instance=$SQL
 cloud-sql-proxy --port 5434 "$PROJECT:$REGION:$SQL" & PROXY=$!
 sleep 5
-export ASKPG_DSN="postgresql://postgres:$OWNER_PASSWORD@localhost:5434/askpg"
+export PGPASSWORD=$OWNER_PASSWORD ASKPG_DSN=postgresql://postgres@localhost:5434/askpg
 psql "$ASKPG_DSN" -f schema.sql
-psql "$ASKPG_DSN" -v server_password="$SERVER_PASSWORD" -f roles.sql
+{ printf "\\set server_password '%s'\n" "$SERVER_PASSWORD"; cat roles.sql; } | psql "$ASKPG_DSN" -v ON_ERROR_STOP=1
 python -m askpg.ingest                     # gemini-embedding-2, about $0.20
 python -m evals.retrieval                  # measure again: these are different models
 kill $PROXY
+unset PGPASSWORD
 
 # 3. Secrets: the database login, and the PUBLIC half of the signing key
 printf 'postgresql://askpg_server:%s@/askpg?host=/cloudsql/%s:%s:%s' "$SERVER_PASSWORD" "$PROJECT" "$REGION" "$SQL" |

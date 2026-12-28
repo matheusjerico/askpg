@@ -101,10 +101,11 @@ ASKPG_TOKEN=$(python -m docs_mcp.dev_token docs:read) python demo_client.py
 | `pytest tests/test_units.py` | Nothing running |
 | `pytest tests/test_graph.py` | Nothing running. A fake model answers |
 | `pytest tests/test_mcp_auth.py` | The database, loaded |
+| `pytest tests/test_mcp_input.py` | The database, loaded |
 | `pytest exercises/test_adk_solutions.py` | Nothing running. A fake model answers |
 | `pytest exercises/test_mcp_solutions.py` | Nothing running |
 
-`pytest` alone runs the three files in `tests/`. Run the tests in a terminal where `ASKPG_DSN` is not set, because one of them deletes the row it wrote and the server's user is not allowed to.
+`pytest` alone runs the four files in `tests/`. Run the tests in a terminal where `ASKPG_DSN` is not set, because one of them deletes the row it wrote and the server's user is not allowed to.
 
 ## Settings
 

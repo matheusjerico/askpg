@@ -45,7 +45,7 @@ def build(verifier) -> MCPServer:
         return [Passage(section=h.section, heading=h.heading, text=h.body) for h in hits]
 
     @server.tool()
-    def read_section(section: Annotated[str, Field(pattern=r"^[a-z0-9_.-]+#[a-z0-9_.-]+$")]) -> Passage:
+    def read_section(section: Annotated[str, Field(max_length=200, pattern=r"^[a-z0-9_.-]+#[a-z0-9_.-]+$")]) -> Passage:
         """Read one whole section of the manual, by the section name that search_docs returned."""
         with connect() as conn:
             rows = conn.execute("SELECT heading, body FROM chunks WHERE section = %s "

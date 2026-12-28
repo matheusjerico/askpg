@@ -48,7 +48,7 @@ class ToolScopes:
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http" and scope.get("auth"):
             headers = dict(scope["headers"])
-            needed = EXTRA_SCOPE.get(headers.get(b"mcp-name", b"").decode())
+            needed = EXTRA_SCOPE.get(headers.get(b"mcp-name", b"").decode("latin-1"))
             if needed and needed not in scope["auth"].scopes and scope["user"].is_authenticated:
                 metadata = RESOURCE.replace("/mcp", "/.well-known/oauth-protected-resource/mcp")
                 challenge = (f'Bearer error="insufficient_scope", scope="{needed}", '
