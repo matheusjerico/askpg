@@ -1,0 +1,13 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: askpg
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: askpg
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

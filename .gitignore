@@ -1,0 +1,6 @@
+.dev/
+.venv/
+__pycache__/
+.env
+.adk/
+data/*_results.json

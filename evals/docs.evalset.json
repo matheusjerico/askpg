@@ -1,0 +1,90 @@
+{
+  "eval_set_id": "docs",
+  "name": "Path and citations",
+  "eval_cases": [
+    {
+      "eval_id": "naptime",
+      "conversation": [
+        {
+          "invocation_id": "naptime",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How often does autovacuum wake up for a database with the default autovacuum_naptime?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "One minute."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "researcher",
+                "args": {}
+              },
+              {
+                "name": "checker",
+                "args": {}
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "docs_agent",
+        "user_id": "eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "wal_level",
+      "conversation": [
+        {
+          "invocation_id": "wal_level",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which wal_level do I need for logical decoding?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "logical"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "researcher",
+                "args": {}
+              },
+              {
+                "name": "checker",
+                "args": {}
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "docs_agent",
+        "user_id": "eval",
+        "state": {}
+      }
+    }
+  ]
+}

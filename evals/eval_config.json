@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "ignore_args": true
+    },
+    "cites_real_sections": 1.0
+  },
+  "custom_metrics": {
+    "cites_real_sections": {
+      "code_config": {
+        "name": "evals.adk_metrics.cites_real_sections"
+      }
+    }
+  },
+  "multi_run_config": {
+    "num_runs": 3,
+    "cross_run_scoring": {
+      "method": "pass_rate",
+      "threshold": 0.6
+    },
+    "cross_run_criteria": [
+      {
+        "method": "pass_hat_k",
+        "k": 3
+      }
+    ]
+  }
+}
